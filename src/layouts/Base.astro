@@ -1,5 +1,6 @@
 ---
-import { site } from '../data/site.js';
+import { site, reachable } from '../data/site.js';
+const soon = site.live && !reachable;
 const { title, description, page } = Astro.props;
 const nav = [['courses', 'Courses'], ['schedule', 'Schedule'], ['about', 'About']];
 const url = new URL(Astro.url.pathname, Astro.site);
@@ -23,7 +24,7 @@ const org = { '@context': 'https://schema.org', '@type': 'EducationalOrganizatio
 <header class="site"><div class="w"><a class="logo" href="/"><img src="/logo.svg" width="617" height="120" alt="Hamirani Academy, home"></a>
 <nav aria-label="Main">{nav.map(([h, t]) => <a href={`/${h}/`} aria-current={page === h ? 'page' : undefined}>{t}</a>)}<a class="btn small" href="/register/" aria-current={page === 'register' ? 'page' : undefined}>Register</a></nav></div></header>
 <main id="main"><slot /></main>
-{page !== 'register' && <section class="cta"><img class="deco" src="/mark-white.svg" width="100" height="100" alt=""><div class="w"><div><h2>Ready to say bonjour?</h2><p>Tell us your level and when you are free. We will find you a batch.</p></div><a class="btn sun" href="/register/">Register for a class</a></div></section>}
+{page !== 'register' && <section class="cta"><img class="deco" src="/mark-white.svg" width="100" height="100" alt=""><div class="w"><div><h2>Ready to say bonjour?</h2><p>{soon ? 'Registration opens soon. Have a look at the five levels meanwhile.' : 'Tell us your level and when you are free. We will find you a batch.'}</p></div><a class="btn sun" href={soon ? '/courses/' : '/register/'}>{soon ? 'See the courses' : 'Register for a class'}</a></div></section>}
 <footer><div class="w cols"><div><img src="/logo-slogan-on-dark.svg" width="617" height="120" alt="Hamirani Academy. Masti ki Pathshala, à la française."></div>
 <nav aria-label="Learn"><h2>Learn</h2><a href="/courses/">Courses</a><a href="/schedule/">Schedule</a><a href="/register/">Register</a></nav>
 <nav aria-label="School"><h2>School</h2><a href="/about/">About</a><a href="/privacy/">Privacy</a></nav></div>

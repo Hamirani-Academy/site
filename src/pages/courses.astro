@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, levels } from '../data/site.js';
+import { site, levels, reachable } from '../data/site.js';
+const ask = reachable ? 'On request' : 'Coming soon';
 const T = 'To be confirmed';
 const live = site.live;
 const shade = ['#0055A4', '#3F4FA6', '#7A459C', '#B43A72', '#C62F25'];
@@ -10,7 +11,7 @@ const shade = ['#0055A4', '#3F4FA6', '#7A459C', '#B43A72', '#C62F25'];
 <p class="lead">The levels follow the Common European Framework (CEFR), the same scale used by the DELF and DALF exams. Each level builds on the one before.</p></div></div></section>
 <section class="block"><div class="w">
 <ul class="grid" style="grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr))">{levels.map((l, i) => <li class="card level" id={l.id} style={`--c:${shade[i]}`}><span class="lvl">{l.name}</span><p class="say" lang="fr">{l.say}</p><p class="means">{l.means}</p><h2 style="font-size:1.35rem">{l.title}</h2><p><b>After this level you can:</b> {l.can}</p>
-<dl class="facts"><dt>Duration</dt><dd>{l.duration ?? (live ? 'On request' : <span class="tbc">{T}</span>)}</dd><dt>Fee</dt><dd>{l.fee ?? (live ? 'On request' : <span class="tbc">{T}</span>)}</dd></dl></li>)}</ul>
+<dl class="facts"><dt>Duration</dt><dd>{l.duration ?? (live ? ask : <span class="tbc">{T}</span>)}</dd><dt>Fee</dt><dd>{l.fee ?? (live ? ask : <span class="tbc">{T}</span>)}</dd></dl></li>)}</ul>
 <h2 style="margin-top:2.5rem">How the classes run</h2>
 <dl class="facts" style="max-width:36rem"><dt>Where</dt><dd>Live on Zoom</dd>{[['Batch size', site.batchSize], ['Class length', site.classLength], ['Language of teaching', site.teachingLanguage]].filter(([, v]) => v || !live).map(([k, v]) => <><dt>{k}</dt><dd>{v ?? <span class="tbc">{T}</span>}</dd></>)}</dl>
 <div class="row"><a class="btn" href="/register/">Register for a class</a><a class="btn ghost" href="/schedule/">See the schedule</a></div>
