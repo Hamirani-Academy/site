@@ -5,7 +5,7 @@ import { site } from '../data/site.js';
 <Base title="Privacy" description="How Hamirani Academy handles the details you give when you register." page="privacy">
 <section class="hero"><div class="w"><div class="txt"><p class="kicker">Privacy</p><h1>Your details and how we use them</h1></div></div></section>
 <section class="block"><div class="w prose">
-<div class="note"><p><span class="tbc">Draft</span> This notice is a first draft and has not yet been reviewed by a lawyer. It will be replaced before the school takes registrations through this website.</p></div>
+{!site.privacyReviewed && <div class="note"><p><span class="tbc">Draft</span> This notice is a first draft and has not yet been reviewed by a lawyer. It will be replaced before the school takes registrations through this website.</p></div>}
 <h2>This website</h2>
 <p>This website sets no cookies of its own and has no advertising or tracking. Its fonts and pictures are served from the site itself.</p>
 <h2>When you register</h2>

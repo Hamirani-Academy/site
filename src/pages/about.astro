@@ -12,6 +12,6 @@ import { site } from '../data/site.js';
 <p>In French, a <i>liaison</i> joins two words into one smooth sound. Our logo shows two dots, a teacher and a student, joined by that little arc. It also happens to be a smile.</p>
 <h2>Your teacher</h2>
 <p><b>{site.founder}</b>, founder and teacher.</p>
-<p>{site.founderBio ?? <span class="tbc">About the teacher: to be confirmed</span>}</p>
+{(site.founderBio || !site.live) && <p>{site.founderBio ?? <span class="tbc">About the teacher: to be confirmed</span>}</p>}
 </div></section>
 </Base>

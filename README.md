@@ -8,6 +8,8 @@ database, no cookies, no tracking.
 Everything the site says about the school is in **one file: `src/data/site.js`** (contact details, the registration
 link, fees, durations, the batches). A value that is still `null` shows on the pages as "To be confirmed".
 Set `live: true` there only when the site goes public; until then search engines are asked to stay away.
+On the live site a value that is still missing is left out or reads "On request"; the site refuses to go live
+while there is no way to reach the school (`registerUrl`, `email` or `whatsapp`).
 
 ## Pages
 
