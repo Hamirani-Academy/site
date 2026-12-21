@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+---
+<Base title="About" description="About Hamirani Academy, an online French language school with live classes in small batches." page="about">
+<section class="hero"><div class="w"><div class="txt"><p class="kicker">About</p><h1>A school where French is fun</h1>
+<p class="lead">{site.name} teaches French live and online, in small batches, to students in several countries.</p></div></div></section>
+<section class="block"><div class="w prose">
+<h2>Masti ki Pathshala</h2>
+<p>Our slogan means "the school of fun", and we mean it, the French way: <i>à la française</i>. A language is learned by speaking it, and people speak more when they are relaxed and enjoying themselves. So our classes are full of conversation, games and laughter, and the grammar follows along.</p>
+<h2>The logo</h2>
+<p>In French, a <i>liaison</i> joins two words into one smooth sound. Our logo shows two dots, a teacher and a student, joined by that little arc. It also happens to be a smile.</p>
+<h2>Your teacher</h2>
+<p><b>{site.founder}</b>, founder and teacher.</p>
+{(site.founderBio || !site.live) && <p>{site.founderBio ?? <span class="tbc">About the teacher: to be confirmed</span>}</p>}
+</div></section>
+</Base>

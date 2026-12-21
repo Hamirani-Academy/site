@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { batches } from '../data/site.js';
+const day = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Base title="Schedule" description="The next French batches at Hamirani Academy: level, start date, days and time." page="schedule">
+<section class="hero"><div class="w"><div class="txt"><p class="kicker">Schedule</p><h1>The next batches</h1>
+<p class="lead">Times are shown in Indian Standard Time (IST). Students join from several countries; tell us your time zone when you register.</p></div></div></section>
+<section class="block"><div class="w">
+{batches.length ? <div class="tablebox"><table><thead><tr><th>Level</th><th>Starts</th><th>Days</th><th>Time</th><th>Seats</th></tr></thead><tbody>{batches.map(b => <tr><td>{b.level}</td><td>{day(b.starts)}</td><td>{b.days}</td><td>{b.time}</td><td>{b.seats}</td></tr>)}</tbody></table></div>
+: <div class="note"><h2 style="font-size:1.25rem">The schedule is being prepared</h2><p>The next batches will be listed here soon. Register now and we will write to you as soon as a batch at your level opens.</p></div>}
+<div class="row"><a class="btn" href="/register/">Register for a class</a></div>
+</div></section>
+</Base>

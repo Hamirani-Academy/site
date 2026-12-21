@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+---
+<Base title="Privacy" description="How Hamirani Academy handles the details you give when you register." page="privacy">
+<section class="hero"><div class="w"><div class="txt"><p class="kicker">Privacy</p><h1>Your details and how we use them</h1></div></div></section>
+<section class="block"><div class="w prose">
+{!site.privacyReviewed && <div class="note"><p><span class="tbc">Draft</span> This notice is a first draft and has not yet been reviewed by a lawyer. It will be replaced before the school takes registrations through this website.</p></div>}
+<h2>This website</h2>
+<p>This website sets no cookies of its own and has no advertising or tracking. Its fonts and pictures are served from the site itself.</p>
+<h2>When you register</h2>
+<p>The registration form asks for what we need to place you in a class and to reach you: your name, how to contact you, your level, and when you are free. For a student under 18 it asks for a parent's or guardian's details and consent.</p>
+<h2>Who sees it</h2>
+<p>Your details are seen only by {site.name} and the people who teach or run its classes. We do not sell or share them for advertising.</p>
+<h2>Your choices</h2>
+<p>You can ask us at any time what we hold about you, to correct it, or to delete it.</p>
+</div></section>
+</Base>

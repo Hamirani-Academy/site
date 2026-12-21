@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+const T = 'To be confirmed';
+const live = site.live;
+---
+<Base title="Register" description="Register for a French class at Hamirani Academy, or ask a question." page="register">
+<section class="hero"><div class="w"><div class="txt"><p class="kicker">Register</p><h1>Join a class</h1>
+<p class="lead">{site.registerUrl || !live ? 'Fill in the short form.' : 'Tell us your level and when you are free.'} We reply with the batches that fit your level and your free time.</p>
+<div class="row">{site.registerUrl ? <a class="btn hot" href={site.registerUrl}>Open the registration form</a> : live ? (site.whatsapp ? <a class="btn hot" href={`https://wa.me/${site.whatsapp}`}>Write to us on WhatsApp</a> : <a class="btn hot" href={`mailto:${site.email}`}>Write to us</a>) : <span class="tbc">Registration form: {T}</span>}</div></div></div></section>
+<section class="block"><div class="w prose">
+<h2>What happens next</h2>
+<ol><li>We read your registration and suggest a batch.</li><li>You receive a payment link. Your seat is confirmed when the fee is paid.</li><li>We send you the Zoom link for your batch before the first class.</li></ol>
+<h2>Students under 18</h2>
+<p>A parent or guardian registers for a student under 18 and gives written consent on the form.</p>
+<h2>Questions?</h2>
+<dl class="facts">{(site.email || !live) && <><dt>Email</dt><dd>{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <span class="tbc">{T}</span>}</dd></>}{(site.whatsapp || !live) && <><dt>WhatsApp</dt><dd>{site.whatsapp ? <a href={`https://wa.me/${site.whatsapp}`}>+{site.whatsapp}</a> : <span class="tbc">{T}</span>}</dd></>}</dl>
+</div></section>
+</Base>
