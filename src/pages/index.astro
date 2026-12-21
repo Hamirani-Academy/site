@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, levels } from '../data/site.js';
+---
+<Base title={site.name} description="Live online French classes in small batches, from beginner (A1) to advanced (C1). Learn French with a teacher, and enjoy it." page="home">
+<section class="hero"><div class="w">
+<div class="txt"><p class="kicker">{site.slogan}</p><h1>Learn French, live, with a smile.</h1>
+<p class="lead">Online classes in small batches, from your first bonjour (A1) to confident, fluent French (C1). A real teacher, real conversation, and a class you look forward to.</p>
+<div class="row"><a class="btn" href="/register/">Register for a class</a><a class="btn ghost" href="/courses/">See the courses</a></div></div>
+<div class="pic"><img src="/mark.svg" width="240" height="240" alt=""></div>
+</div></section>
+<section class="block"><div class="w"><h2>Why students like it here</h2>
+<ul class="grid">
+<li class="card"><h3>Live, not recorded</h3><p>Every class is live on Zoom. You speak, you are heard, and you are corrected kindly, in every lesson.</p></li>
+<li class="card"><h3>Small batches</h3><p>Few students per batch, so nobody hides at the back and everybody gets to talk.</p></li>
+<li class="card"><h3>A clear path, A1 to C1</h3><p>Five levels on the European scale. You always know where you are and what comes next.</p></li>
+<li class="card"><h3>Masti, seriously</h3><p>Games, songs, role play and a lot of laughing. People remember what they enjoyed.</p></li>
+</ul></div></section>
+<section class="block alt"><div class="w"><h2>Five levels, one path</h2><p class="lead">Not sure of your level? Tell us when you register and we will place you.</p>
+<ul class="grid" style="grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr))">{levels.map(l => <li class="card"><span class="lvl">{l.name}</span><h3>{l.title}</h3><p>{l.can}</p></li>)}</ul>
+<div class="row"><a class="btn ghost" href="/courses/">Courses and fees</a></div></div></section>
+<section class="block"><div class="w"><h2>How it works</h2>
+<ol class="grid steps">
+<li class="card"><h3>Choose</h3><p>Find your level and a batch time that suits you.</p></li>
+<li class="card"><h3>Register</h3><p>Fill in a short form. A parent registers for a student under 18.</p></li>
+<li class="card"><h3>Pay</h3><p>You get a payment link. Your seat is confirmed when the fee is paid.</p></li>
+<li class="card"><h3>Join</h3><p>You receive the Zoom link for your batch. See you in class!</p></li>
+</ol></div></section>
+</Base>
