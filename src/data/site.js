@@ -5,7 +5,7 @@ export const site = {
   name: 'Hamirani Academy',
   slogan: 'Masti ki Pathshala, à la française',
   tagline: 'Live French classes in small batches, from A1 to C1.',
-  live: false,            // false: test address, search engines are asked to stay away. true: the public site.
+  live: true,             // false: test address, search engines are asked to stay away. true: the public site.
   privacyReviewed: false, // true once a lawyer has read the privacy page; until then it carries a "Draft" note
   founder: 'Nasir Hamirani',
   founderBio: null,       // two or three sentences about the teacher, in his own words
@@ -39,7 +39,7 @@ export const words = [
 // { level: 'A1', starts: '2027-01-18', days: 'Mon, Wed, Fri', time: '19:00 IST', seats: 'open' }
 export const batches = [];
 
-// Going live needs at least one way for a student to reach the school.
+// Is there a way for a student to reach the school? Until there is, the Register page says "Registration opens soon".
 export const reachable = Boolean(site.registerUrl || site.email || site.whatsapp);
 
 export const missing = [
