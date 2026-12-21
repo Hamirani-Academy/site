@@ -19,11 +19,19 @@ export const site = {
 // The five levels follow the Common European Framework of Reference for Languages (CEFR).
 // fee and duration: null until the school sets them.
 export const levels = [
-  { id: 'a1', name: 'A1', title: 'Beginner', can: 'Introduce yourself, ask and answer simple questions, and get by in everyday situations when people speak slowly.', fee: null, duration: null },
-  { id: 'a2', name: 'A2', title: 'Elementary', can: 'Talk about your family, work, shopping and where you live, and handle short, routine conversations.', fee: null, duration: null },
-  { id: 'b1', name: 'B1', title: 'Intermediate', can: 'Manage most situations while travelling, describe experiences and plans, and give reasons for your opinions.', fee: null, duration: null },
-  { id: 'b2', name: 'B2', title: 'Upper intermediate', can: 'Speak with native speakers with ease, follow complex texts, and argue a point of view clearly.', fee: null, duration: null },
-  { id: 'c1', name: 'C1', title: 'Advanced', can: 'Express yourself fluently and precisely for study, work and social life, and understand long, demanding texts.', fee: null, duration: null },
+  { id: 'a1', say: 'Bonjour !', means: "Hello!", name: 'A1', title: 'Beginner', can: 'Introduce yourself, ask and answer simple questions, and get by in everyday situations when people speak slowly.', fee: null, duration: null },
+  { id: 'a2', say: 'Ça va ?', means: "How are you?", name: 'A2', title: 'Elementary', can: 'Talk about your family, work, shopping and where you live, and handle short, routine conversations.', fee: null, duration: null },
+  { id: 'b1', say: 'Allons-y !', means: "Let's go!", name: 'B1', title: 'Intermediate', can: 'Manage most situations while travelling, describe experiences and plans, and give reasons for your opinions.', fee: null, duration: null },
+  { id: 'b2', say: 'Bien sûr.', means: "Of course.", name: 'B2', title: 'Upper intermediate', can: 'Speak with native speakers with ease, follow complex texts, and argue a point of view clearly.', fee: null, duration: null },
+  { id: 'c1', say: 'Formidable !', means: "Wonderful!", name: 'C1', title: 'Advanced', can: 'Express yourself fluently and precisely for study, work and social life, and understand long, demanding texts.', fee: null, duration: null },
+];
+
+// A few French words for the home page: the word, how to say it roughly, what it means.
+export const words = [
+  { fr: 'bonjour', means: 'hello' },
+  { fr: 'merci', means: 'thank you' },
+  { fr: 's’il vous plaît', means: 'please' },
+  { fr: 'à bientôt', means: 'see you soon' },
 ];
 
 // The next batches. Empty until the schedule is connected. Example of one line:

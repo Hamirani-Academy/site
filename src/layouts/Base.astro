@@ -19,10 +19,11 @@ const org = { '@context': 'https://schema.org', '@type': 'EducationalOrganizatio
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="flag" aria-hidden="true"></div>
 <header class="site"><div class="w"><a class="logo" href="/"><img src="/logo.svg" width="617" height="120" alt="Hamirani Academy, home"></a>
 <nav aria-label="Main">{nav.map(([h, t]) => <a href={`/${h}/`} aria-current={page === h ? 'page' : undefined}>{t}</a>)}<a class="btn small" href="/register/" aria-current={page === 'register' ? 'page' : undefined}>Register</a></nav></div></header>
 <main id="main"><slot /></main>
-{page !== 'register' && <section class="cta"><div class="w"><div><h2>Ready to say bonjour?</h2><p>Tell us your level and when you are free. We will find you a batch.</p></div><a class="btn light" href="/register/">Register for a class</a></div></section>}
+{page !== 'register' && <section class="cta"><img class="deco" src="/mark-white.svg" width="100" height="100" alt=""><div class="w"><div><h2>Ready to say bonjour?</h2><p>Tell us your level and when you are free. We will find you a batch.</p></div><a class="btn sun" href="/register/">Register for a class</a></div></section>}
 <footer><div class="w cols"><div><img src="/logo-slogan-on-dark.svg" width="617" height="120" alt="Hamirani Academy. Masti ki Pathshala, à la française."></div>
 <nav aria-label="Learn"><h2>Learn</h2><a href="/courses/">Courses</a><a href="/schedule/">Schedule</a><a href="/register/">Register</a></nav>
 <nav aria-label="School"><h2>School</h2><a href="/about/">About</a><a href="/privacy/">Privacy</a></nav></div>
@@ -53,7 +54,7 @@ header nav a.btn{color:#fff;padding:.45rem 1.1rem;min-height:44px;box-shadow:non
 .btn.light{background:#fff;color:var(--navy);border-color:#fff}.btn.light:hover{background:var(--wash);color:var(--navy)}
 .hero{background:var(--wash);padding-block:clamp(2.5rem,7vw,5rem)}
 .hero .w{display:flex;flex-wrap:wrap;align-items:center;gap:2rem 3rem}
-.hero .txt{flex:999 1 26rem}.hero .pic{flex:1 1 12rem;display:flex;justify-content:center}
+.hero .txt{flex:999 1 26rem}.hero .pic{flex:1 1 18rem;display:flex;justify-content:center}
 .hero .pic img{width:clamp(9rem,24vw,16rem)}
 .kicker{font-family:"Space Grotesk",sans-serif;font-weight:600;color:var(--redink);margin:0 0 .6rem}
 .lead{font-size:1.2rem;color:var(--mut);max-width:38rem}
@@ -62,7 +63,7 @@ section.block{padding-block:clamp(2.5rem,6vw,4rem)}section.block.alt{background:
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.25rem;margin-top:1.5rem;padding:0;list-style:none}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.4rem}
 .card p:last-child{margin-bottom:0}.card .lvl{display:inline-block;font:700 1.05rem "Space Grotesk",sans-serif;color:#fff;background:var(--blue);border-radius:8px;padding:.15rem .6rem;margin-bottom:.7rem}
-.steps{counter-reset:s}.steps li{counter-increment:s}.steps li h3::before{content:counter(s) ". ";color:var(--redink)}
+.steps{counter-reset:s}.steps li{counter-increment:s}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:.3rem 1rem;margin:1rem 0 0;font-size:.98rem}.facts dt{color:var(--mut)}.facts dd{margin:0;font-weight:600}
 .tbc{display:inline-block;font-size:.85rem;font-weight:600;color:#6B4E00;background:#FFF1C9;border-radius:6px;padding:.1rem .5rem}
 .note{border:1px solid var(--line);border-left:0;border-radius:12px;background:var(--wash);padding:1rem 1.25rem;margin-top:1.5rem}
@@ -75,4 +76,44 @@ footer .cols{display:flex;flex-wrap:wrap;gap:2rem 4rem;justify-content:space-bet
 footer h2{font-size:1rem;color:#fff;margin:0 0 .5rem}footer nav{display:flex;flex-direction:column}footer nav a{color:#C9D6F2;text-decoration:none;padding:.45rem 0;min-height:44px;display:inline-flex;align-items:center}footer nav a:hover{color:#fff;text-decoration:underline}
 footer .fine{margin-top:1.5rem;padding-top:1rem;border-top:1px solid #24345E;font-size:.9rem}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* --- the lively layer: shapes from the logo, a sunny accent, a little movement --- */
+:root{--sun:#FFC83D;--rose:#C62F25;--sky:#E3EEFB;--blush:#FDE3E0}
+.flag{height:5px;background:linear-gradient(90deg,var(--blue) 0 33.3%,#fff 33.3% 66.6%,var(--red) 66.6%)}
+.btn{transition:transform .15s,background .15s,box-shadow .15s}.btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgb(11 31 75/.18)}
+.btn.hot{background:var(--rose);border-color:var(--rose)}.btn.hot:hover{background:#9E241C;border-color:#9E241C}
+.btn.sun{background:var(--sun);border-color:var(--sun);color:var(--navy)}.btn.sun:hover{background:#FFD768;border-color:#FFD768;color:var(--navy)}
+.hero{position:relative;overflow:hidden;background:#fff}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;z-index:0}
+.hero::before{width:30rem;height:30rem;background:var(--sky);top:-12rem;right:-9rem}
+.hero::after{width:16rem;height:16rem;background:var(--blush);bottom:-9rem;left:-6rem}
+.hero .w{position:relative;z-index:1}
+.kicker{display:inline-block;background:var(--sun);color:var(--navy);border-radius:999px;padding:.25rem .9rem;font-size:.95rem}
+h1 .smile{white-space:nowrap;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 14' preserveAspectRatio='none'%3E%3Cpath d='M2 3 Q50 20 98 3' fill='none' stroke='%23EF4135' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 100%/100% .32em;padding-bottom:.22em}
+.face{position:relative;width:clamp(13rem,32vw,21rem);margin-inline:2rem;aspect-ratio:1;display:grid;place-items:center}
+.face::before{content:"";position:absolute;inset:6%;border-radius:50%;background:#fff;box-shadow:0 18px 50px rgb(11 31 75/.14)}
+.face img{position:relative;width:62%;animation:bob 4s ease-in-out infinite}
+.chip{position:absolute;font:600 1rem "Space Grotesk",sans-serif;padding:.45rem .9rem;border-radius:18px 18px 18px 4px;box-shadow:0 8px 20px rgb(11 31 75/.16);animation:float 5s ease-in-out infinite;white-space:nowrap}
+.chip.c1{background:var(--blue);color:#fff;top:2%;left:-8%;rotate:-6deg}
+.chip.c2{background:var(--sun);color:var(--navy);top:14%;right:-12%;rotate:5deg;animation-delay:-1.5s;border-radius:18px 18px 4px 18px}
+.chip.c3{background:var(--rose);color:#fff;bottom:8%;left:-10%;rotate:4deg;animation-delay:-3s}
+.chip.c4{background:#fff;color:var(--navy);bottom:0;right:-6%;rotate:-4deg;animation-delay:-2.2s;border-radius:18px 18px 4px 18px}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-3deg)}}@keyframes float{50%{translate:0 -7px}}
+.card{transition:transform .18s,box-shadow .18s}.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgb(11 31 75/.12)}
+.ico{width:3.2rem;height:3.2rem;border-radius:50%;display:grid;place-items:center;margin-bottom:.9rem;background:var(--c,var(--sky));color:var(--k,var(--blue))}
+.ico svg{width:1.6rem;height:1.6rem}
+.card.level{border-top:8px solid var(--c);padding-top:1.1rem}.card.level .lvl{background:var(--c);font-size:1.25rem;padding:.2rem .75rem}
+.say{font:700 1.3rem "Space Grotesk",sans-serif;color:var(--navy);margin:0}.means{font-size:.9rem;color:var(--mut);margin:0 0 .7rem}
+.words{background:var(--navy);color:#fff;position:relative;overflow:hidden}.words h2{color:#fff}.words .lead{color:#C9D6F2}
+.words ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1.25rem;list-style:none;padding:0;margin:1.5rem 0 0}
+.words li{background:#13295C;border-radius:16px;padding:1.2rem 1.3rem}
+.words b{display:block;font:700 1.7rem "Space Grotesk",sans-serif;color:var(--sun)}.words span{color:#E6ECFA}
+.words li:nth-child(2) b{color:#8FBCFF}.words li:nth-child(3) b{color:#FF8A80}.words li:nth-child(4) b{color:#fff}
+.steps .card{position:relative;padding-top:2.6rem;margin-top:1.4rem}
+.steps li h3::before{content:counter(s);position:absolute;top:-1.4rem;left:1.2rem;width:2.8rem;height:2.8rem;border-radius:50%;display:grid;place-items:center;background:var(--sun);color:var(--navy);font-size:1.3rem;box-shadow:0 6px 14px rgb(11 31 75/.15)}
+section.block.alt{background:linear-gradient(#F5F7FB,#fff)}
+.cta{position:relative;overflow:hidden;background:var(--blue)}.cta p{color:#E6ECFA}
+.cta .deco{position:absolute;right:-3rem;bottom:-5rem;width:20rem;opacity:.13;rotate:-12deg}
+.cta .w{position:relative}
+@media (prefers-reduced-motion:reduce){.face img,.chip{animation:none}.btn,.card{transition:none}.btn:hover,.card:hover{transform:none}}
 </style>

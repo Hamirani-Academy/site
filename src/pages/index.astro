@@ -1,23 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, levels } from '../data/site.js';
+import { site, levels, words } from '../data/site.js';
+const shade = ['#0055A4', '#3F4FA6', '#7A459C', '#B43A72', '#C62F25'];   // A1 to C1: from the flag's blue to its red
 ---
 <Base title={site.name} description="Live online French classes in small batches, from beginner (A1) to advanced (C1). Learn French with a teacher, and enjoy it." page="home">
 <section class="hero"><div class="w">
-<div class="txt"><p class="kicker">{site.slogan}</p><h1>Learn French, live, with a smile.</h1>
+<div class="txt"><p class="kicker">{site.slogan}</p><h1>Learn French, live, <span class="smile">with a smile.</span></h1>
 <p class="lead">Online classes in small batches, from your first bonjour (A1) to confident, fluent French (C1). A real teacher, real conversation, and a class you look forward to.</p>
-<div class="row"><a class="btn" href="/register/">Register for a class</a><a class="btn ghost" href="/courses/">See the courses</a></div></div>
-<div class="pic"><img src="/mark.svg" width="240" height="240" alt=""></div>
+<div class="row"><a class="btn hot" href="/register/">Register for a class</a><a class="btn ghost" href="/courses/">See the courses</a></div></div>
+<div class="pic"><div class="face" aria-hidden="true"><img src="/mark.svg" width="240" height="240" alt="">
+<span class="chip c1" lang="fr">Bonjour !</span><span class="chip c2" lang="fr">Ça va ?</span><span class="chip c3" lang="fr">Merci !</span><span class="chip c4" lang="fr">Oh là là !</span></div></div>
 </div></section>
 <section class="block"><div class="w"><h2>Why students like it here</h2>
 <ul class="grid">
-<li class="card"><h3>Live, not recorded</h3><p>Every class is live on Zoom. You speak, you are heard, and you are corrected kindly, in every lesson.</p></li>
-<li class="card"><h3>Small batches</h3><p>Few students per batch, so nobody hides at the back and everybody gets to talk.</p></li>
-<li class="card"><h3>A clear path, A1 to C1</h3><p>Five levels on the European scale. You always know where you are and what comes next.</p></li>
-<li class="card"><h3>Masti, seriously</h3><p>Games, songs, role play and a lot of laughing. People remember what they enjoyed.</p></li>
+<li class="card"><div class="ico" style="--c:#E3EEFB;--k:#0055A4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"></rect><path d="M16 10l6-3v10l-6-3"></path></svg></div><h3>Live, not recorded</h3><p>Every class is live on Zoom. You speak, you are heard, and you are corrected kindly, in every lesson.</p></li>
+<li class="card"><div class="ico" style="--c:#FDE3E0;--k:#C62F25"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="3"></circle><circle cx="17" cy="10" r="2.5"></circle><path d="M2 19c0-3 2.7-5 6-5s6 2 6 5"></path><path d="M15 15c3 0 6 1.4 6 4"></path></svg></div><h3>Small batches</h3><p>Few students per batch, so nobody hides at the back and everybody gets to talk.</p></li>
+<li class="card"><div class="ico" style="--c:#E9E4F5;--k:#5B3A99"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h4v-4h4v-4h4V8h5"></path><path d="M17 5l3 3-3 3"></path></svg></div><h3>A clear path, A1 to C1</h3><p>Five levels on the European scale. You always know where you are and what comes next.</p></li>
+<li class="card"><div class="ico" style="--c:#FFF1C9;--k:#6B4E00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 14c1 1.6 2.4 2.4 4 2.4s3-.8 4-2.4"></path><path d="M9 9.5v.5M15 9.5v.5"></path></svg></div><h3>Masti, seriously</h3><p>Games, songs, role play and a lot of laughing. People remember what they enjoyed.</p></li>
 </ul></div></section>
+<section class="block words"><div class="w"><h2>Four words you will use on day one</h2><p class="lead">You already know more French than you think.</p>
+<ul>{words.map(w => <li><b lang="fr">{w.fr}</b><span>{w.means}</span></li>)}</ul></div></section>
 <section class="block alt"><div class="w"><h2>Five levels, one path</h2><p class="lead">Not sure of your level? Tell us when you register and we will place you.</p>
-<ul class="grid" style="grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr))">{levels.map(l => <li class="card"><span class="lvl">{l.name}</span><h3>{l.title}</h3><p>{l.can}</p></li>)}</ul>
+<ul class="grid" style="grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr))">{levels.map((l, i) => <li class="card level" style={`--c:${shade[i]}`}><span class="lvl">{l.name}</span><p class="say" lang="fr">{l.say}</p><p class="means">{l.means}</p><h3>{l.title}</h3><p>{l.can}</p></li>)}</ul>
 <div class="row"><a class="btn ghost" href="/courses/">Courses and fees</a></div></div></section>
 <section class="block"><div class="w"><h2>How it works</h2>
 <ol class="grid steps">
